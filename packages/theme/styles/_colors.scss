@@ -1,0 +1,748 @@
+//
+// Copyright © 2021 Anticrm Platform Contributors.
+// 
+// Licensed under the Eclipse Public License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License. You may
+// obtain a copy of the License at https://www.eclipse.org/legal/epl-2.0
+// 
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// 
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+
+/* Common Colors */
+* {
+  --primary-button-color: #ffffff;
+  --primary-button-content-color: rgba(255, 255, 255, 0.9);
+  --primary-button-border: rgba(255, 255, 255, 0.15);
+  --primary-button-outline: #60A5FA;
+  --primary-button-transparent: rgba(96, 165, 250, 0.15);
+
+  --primary-button-default: #3B82F6;
+  --primary-button-hovered: #60A5FA;
+  --primary-button-pressed: #2563EB;
+  --primary-button-focused: #3B82F6;
+  --secondary-button-color: rgba(0, 0, 0, 0.87);
+  --secondary-button-default: #E0E7FF;
+  --secondary-button-hovered: #C7D2FE;
+  --secondary-button-pressed: #A5B4FC;
+  --secondary-button-focused: #C7D2FE;
+  --positive-button-default: #10B981;
+  --positive-button-hovered: #34D399;
+  --positive-button-pressed: #059669;
+  --positive-button-focused: #34D399;
+  --positive-button-disabled: rgba(16, 185, 129, 0.15);
+  --positive-button-disabled-color: rgba(16, 185, 129, 0.5);
+  --negative-button-default: #EF4444;
+  --negative-button-hovered: #F87171;
+  --negative-button-pressed: #DC2626;
+  --negative-button-focused: #F87171;
+  --negative-button-disabled: rgba(239, 68, 68, 0.15);
+  --negative-button-disabled-color: rgba(239, 68, 68, 0.5);
+
+  --bg-positive-default: #10B981;
+  --bg-negative-default: #EF4444;
+
+  --white-color: #ffffff;
+  --duotone-color: rgba(148, 163, 184, 0.25);
+
+  --system-error-color: #F87171;
+  --system-error-60-color: rgba(248, 113, 113, 0.6);
+
+  --activity-status-active: #10B981;
+  --activity-status-dnd: #EF4444;
+  --activity-status-busy: #F59E0B;
+  --activity-status-away: #9CA3AF;
+
+  --primary-color-blue: #3B82F6;
+  --grayscale-grey-03: #64748B;
+  --primary-color-purple-01: #6366F1;
+  --primary-color-purple-02: #8B5CF6;
+  --primary-color-purple-03: #A78BFA;
+  --primary-color-orange-01: #F97316;
+  --primary-color-orange-02: #FB923C;
+  --primary-color-skyblue: #60A5FA;
+  --primary-color-pink: #F472B6;
+
+  --highlight-blue-01: #3B82F6;
+  --highlight-red: #EF4444;
+  --highlight-red-hover: #FCA5A5;
+  --highlight-red-press: #F87171;
+
+  --theme-state-negative-color: #EF4444;
+  --theme-state-negative-hover: #DC2626;
+  --theme-state-negative-background-color: rgba(239, 68, 68, 0.1);
+  --theme-state-negative-border-color: rgba(239, 68, 68, 0.2);
+  --theme-state-positive-color: #10B981;
+  --theme-state-positive-hover: #059669;
+  --theme-state-positive-background-color: rgba(16, 185, 129, 0.1);
+  --theme-state-positive-background-hover: rgba(16, 185, 129, 0.2);
+  --theme-state-positive-border-color: rgba(16, 185, 129, 0.2);
+
+  --text-editor-selected-node-background: rgba(59, 130, 246, 0.1);
+  --text-editor-selected-node-color: #60A5FA;
+
+  --text-editor-highlighted-node-warning-active-background-color: rgba(245, 158, 11, 0.24);
+  --text-editor-highlighted-node-warning-background-color: rgba(245, 158, 11, 0.12);
+  --text-editor-highlighted-node-warning-border-color: rgba(245, 158, 11, 0.35);
+
+  --text-editor-highlighted-node-add-background-color: #D1FAE5;
+  --text-editor-highlighted-node-add-font-color: #065F46;
+
+  --text-editor-highlighted-node-delete-background-color: #FEE2E2;
+  --text-editor-highlighted-node-delete-font-color: #991B1B;
+  
+  --text-editor-table-marker-color: #CBD5E1;
+
+  --theme-clockface-sec-arrow: conic-gradient(at 50% -10px, rgba(255, 0, 0, 0), rgba(255, 0, 0, 0) 49%, #FB923C 50%, rgba(255, 0, 0, 0) 51%, rgba(255, 0, 0, 0) 100%);
+  --theme-clockface-sec-holder: #FB923C;
+}
+
+/* Dark Theme */
+.theme-dark {
+  --theme-drawing-bg-color: #1F2937;
+
+  --theme-text-primary-color: rgba(255, 255, 255, 0.9);
+  --theme-text-placeholder-color: rgba(255, 255, 255, 0.4);
+
+  --primary-button-disabled: rgba(255, 255, 255, 0.12);
+  --primary-button-disabled-color: rgba(255, 255, 255, 0.4);
+  --secondary-button-disabled: rgba(255, 255, 255, 0.12);
+  --secondary-button-disabled-color: rgba(255, 255, 255, 0.4);
+
+  --theme-button-default: rgba(255, 255, 255, 0.04);
+  --theme-button-hovered: rgba(255, 255, 255, 0.08);
+  --theme-button-pressed: rgba(255, 255, 255, 0.12);
+  --theme-button-focused: rgba(255, 255, 255, 0.08);
+  --theme-button-focused-border: rgba(255, 255, 255, 0.12);
+  --theme-button-disabled: transparent;
+  --theme-button-border: rgba(255, 255, 255, 0.1);
+
+  --theme-breadcrumb-default: rgba(255, 255, 255, 0);
+  --theme-breadcrumb-hovered: rgba(255, 255, 255, 0.08);
+  --theme-breadcrumb-pressed: rgba(255, 255, 255, 0.1);
+  --theme-button-icon-default: rgba(255, 255, 255, 0);
+  --theme-button-icon-hovered: rgba(255, 255, 255, 0.08);
+  --theme-button-icon-pressed: rgba(255, 255, 255, 0.12);
+
+  --theme-button-contrast-color: #000;
+  --theme-button-contrast-enabled: rgba(255, 255, 255, 0.9);
+  --theme-button-contrast-hovered: #fff;
+  --theme-button-contrast-pressed: rgba(255, 255, 255, 0.7);
+  --theme-button-contrast-disabled: rgba(255, 255, 255, 0.6);
+  --theme-button-contrast-disabled-color: rgba(0, 0, 0, 0.5);
+  --theme-button-contrast-border: rgba(255, 255, 255, 0.2);
+
+  --theme-button-container-color: #1F2937;
+
+  --theme-button-attention-gradient: linear-gradient(135deg, #8B5CF6, #A855F7);
+  --theme-button-attention-border: #A855F7;
+  --theme-button-attention-hover-gradient: linear-gradient(135deg, #9333EA, #8B5CF6);
+  --theme-button-attention-hover-border: #9333EA;
+  --theme-button-attention-active-gradient: linear-gradient(135deg, #7C3AED, #8B5CF6);
+  --theme-button-attention-hover-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+  --theme-button-attention-active-shadow: 0 4px 12px rgba(139, 92, 246, 0.6);
+  --theme-button-attention-focus-shadow: 0 0 0 3px rgba(139, 92, 246, 0.3);
+
+  --theme-refinput-divider: rgba(255, 255, 255, 0.08);
+  --theme-refinput-border: rgba(255, 255, 255, 0.1);
+
+  --theme-bg-color: #111827;
+  --theme-bg-accent-color: rgba(0, 0, 0, 0.1);
+  --theme-bg-dark-color: rgba(0, 0, 0, 0.25);
+  --theme-back-color: #0F172A;
+  --theme-overlay-color: rgba(0, 0, 0, 0.4);
+  --theme-statusbar-color: #0F172A;
+  --theme-navpanel-color: #0F172A;
+  --theme-navpanel-hovered: rgba(255, 255, 255, 0.05);
+  --theme-navpanel-selected: rgba(255, 255, 255, 0.08);
+  --theme-navpanel-divider: rgba(255, 255, 255, 0.08);
+  --theme-navpanel-border: rgba(255, 255, 255, 0.08);
+  --theme-navpanel-icons-color: #9CA3AF;
+  --theme-navpanel-icons-divider: rgba(255, 255, 255, 0.1);
+  --theme-navpanel-shadow-mobile: drop-shadow(0 0 4px rgba(0, 0, 0, 0.6));
+  --theme-comp-header-color: #1F2937;
+  --theme-divider-color: rgba(255, 255, 255, 0.06);
+  --theme-bg-divider-color: #1F2937;
+  --theme-mention-bg-color: rgba(96, 165, 250, 0.12);
+  --theme-mention-focused-bg-color: rgba(96, 165, 250, 0.2);
+  --theme-broken-mention-color: rgba(255, 255, 255, 0.4);
+  --theme-broken-mention-bg-color: rgba(255, 255, 255, 0.1);
+  --theme-broken-mention-focused-bg-color: rgba(255, 255, 255, 0.15);
+
+  --theme-trans-color: rgba(255, 255, 255, 0.3);
+  --theme-darker-color: rgba(255, 255, 255, 0.4);
+  --theme-halfcontent-color: rgba(255, 255, 255, 0.5);
+  --theme-dark-color: rgba(255, 255, 255, 0.6);
+  --theme-content-color: rgba(255, 255, 255, 0.9);
+  --theme-caption-color: #FFFFFF;
+  --theme-link-color: #60A5FA;
+
+  --theme-list-border-color: rgba(255, 255, 255, 0.06);
+  --theme-list-header-color: #F97316;
+  --theme-list-subheader-color: #1F2937;
+  --theme-list-row-color: #1F2937;
+  --theme-list-divider-color: rgba(255, 255, 255, 0.06);
+  --theme-list-subheader-divider: rgba(255, 255, 255, 0.06);
+  
+  --theme-list-button-color: #1F2937;
+  --theme-list-button-hover: #2D3748;
+  --theme-link-button-color: #1F2937;
+  --theme-link-button-hover: #2D3748;
+
+  --theme-table-border-color: rgba(255, 255, 255, 0.08);
+  --theme-table-header-color: #1A1F2E;
+  --theme-table-row-color: #1F2937;
+
+  --theme-kanban-card-bg-color: rgba(255, 255, 255, 0.03);
+  --theme-kanban-card-border: rgba(255, 255, 255, 0.06);
+  --theme-kanban-card-footer: rgba(255, 255, 255, 0.05);
+
+  --theme-editbox-focus-color: rgba(255, 255, 255, 0.05);
+  --theme-editbox-focus-border: #60A5FA;
+  --theme-tablist-color: rgba(0, 0, 0, 0.02);
+  --theme-tablist-plain-color: #3B82F6;
+  --theme-tablist-plain-divider: rgba(255, 255, 255, 0.08);
+  --theme-checkbox-color: #000;
+  --theme-checkbox-bg-color: #374151;
+  --theme-checkbox-border: rgba(255, 255, 255, 0.2);
+  --theme-checkbox-disabled: #6B7280;
+  --theme-progress-color: #FFFFFF;
+  --theme-popup-color: #1F2937;
+  --theme-popup-trans-color: #1F2937ee;
+  --theme-popup-trans-gradient: linear-gradient(to bottom, #1F2937ff, #1F293700);
+  --theme-popup-hover: #374151;
+  --theme-popup-divider: rgba(255, 255, 255, 0.08);
+  --theme-popup-header: #374151;
+  --theme-popup-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --theme-popup-checkicon: #FFFFFF99;
+  --theme-popup-deactivated: #111827;
+  --theme-panel-color: #111827;
+  --theme-calendar-today-color: #fff;
+  --theme-calendar-holiday-color: #EF4444;
+  --theme-calendar-weekend-color: #FB923C;
+  --theme-calendar-today-bgcolor: rgba(59, 130, 246, 0.15);
+  --theme-calendar-holiday-bgcolor: rgba(239, 68, 68, 0.1);
+  --theme-calendar-weekend-bgcolor: rgba(251, 146, 60, 0.05);
+  --theme-calendar-weekend-stroke-color: #4B5563;
+  --theme-calendar-event-caption-color: rgba(0, 0, 0, 0.8);
+  --theme-calendar-event-available-color: rgba(96, 165, 250, 0.2);
+  --theme-calendar-event-available-bgcolor: rgba(59, 130, 246, 0.1);
+  --theme-calendar-event-unavailable-color: rgba(248, 113, 113, 0.2);
+  --theme-calendar-event-unavailable-bgcolor: rgba(239, 68, 68, 0.1);
+  --theme-calendar-zone: rgba(96, 165, 250, 0.1);
+
+  --theme-diffview-block-header-color: rgba(96, 165, 250, 0.15);
+  --theme-diffview-line-color: var(--theme-content-color);
+  --theme-diffview-insert-line-color: rgba(16, 185, 129, 0.15);
+  --theme-diffview-delete-line-color: rgba(239, 68, 68, 0.1);
+  --theme-diffview-empty-line-color: rgba(156, 163, 175, 0.1);
+  --theme-diffview-insert-color: #34D399;
+  --theme-diffview-delete-color: #F87171;
+
+  --theme-tooltip-color: rgba(255, 255, 255, 0.9);
+  --theme-tooltip-bg: #374151;
+  --theme-tooltip-key-bg: rgba(255, 255, 255, 0.1);
+
+  --theme-inbox-notify: #FB923C;
+  --theme-inbox-people-notify: #3B82F6;
+  --theme-inbox-activity-bgcolor: #0F172A;
+  --theme-inbox-activitymsg-bgcolor: rgba(255, 255, 255, 0.03);
+  --theme-inbox-activitymsg-divider: rgba(255, 255, 255, 0.08);
+  --theme-inbox-activitymsg-border: rgba(255, 255, 255, 0.03);
+  --theme-inbox-counter-bgcolor: rgba(255, 255, 255, 0.06);
+  --theme-inbox-people-counter-bgcolor: rgba(59, 130, 246, 0.15);
+
+  --theme-toggle-sw-color: #fff;
+  --theme-toggle-on-sw-color: #fff;
+  --theme-toggle-bg-color: rgba(75, 85, 99, 0.5);
+  --theme-toggle-bg-hover: rgba(75, 85, 99, 0.7);
+  --theme-toggle-on-bg-color: #3B82F6;
+  --theme-toggle-on-bg-hover: #2563EB;
+  --theme-radio-bg-color: #374151;
+
+  --theme-error-color: #EF4444;
+  --theme-urgent-color: #F97316;
+  --theme-warning-color: #F59E0B;
+  --theme-lost-color: #EF4444;
+  --theme-won-color: #10B981;
+  --theme-caret-color: #fff;
+  --theme-code-color: #FBBF24;
+  --theme-code-bg-color: #1F2937;
+
+  --theme-text-editor-note-anchor-bg-neutral: #374151;
+  --theme-text-editor-note-anchor-bg-dangerous: #991B1B;
+  --theme-text-editor-note-anchor-bg-dangerous-light: #B91C1C;
+  --theme-text-editor-note-anchor-bg-warning: #92400E;
+  --theme-text-editor-note-anchor-bg-warning-light: #B45309;
+  --theme-text-editor-note-anchor-bg-positive: #065F46;
+  --theme-text-editor-note-anchor-bg-positive-light: #047857;
+  --theme-text-editor-note-anchor-bg-primary: #1E40AF;
+  --theme-text-editor-note-anchor-bg-primary-light: #1E3A8A;
+
+  --text-editor-block-quote-color: #F97316;
+  --text-edtior-hr-border-color: rgba(255, 255, 255, 0.1);
+  --text-editor-table-border-color: #4B5563;
+  --text-editor-color-picker-outline: rgba(251, 191, 36, 0.3);
+
+  --theme-text-editor-palette-text-gray: rgba(192, 192, 192, 1);
+  --theme-text-editor-palette-text-brown: rgba(180, 83, 9, 1);
+  --theme-text-editor-palette-text-orange: rgba(234, 88, 12, 1);
+  --theme-text-editor-palette-text-yellow: rgba(202, 138, 4, 1);
+  --theme-text-editor-palette-text-green: rgba(16, 185, 129, 1);
+  --theme-text-editor-palette-text-blue: rgba(59, 130, 246, 1);
+  --theme-text-editor-palette-text-purple: rgba(139, 92, 246, 1);
+  --theme-text-editor-palette-text-pink: rgba(236, 72, 153, 1);
+  --theme-text-editor-palette-text-red: rgba(239, 68, 68, 1);
+  
+  --theme-text-editor-palette-bg-gray: rgba(55, 65, 81, 1);
+  --theme-text-editor-palette-bg-brown: rgba(66, 28, 8, 1);
+  --theme-text-editor-palette-bg-orange: rgba(73, 32, 6, 1);
+  --theme-text-editor-palette-bg-yellow: rgba(66, 45, 6, 1);
+  --theme-text-editor-palette-bg-green: rgba(6, 78, 59, 1);
+  --theme-text-editor-palette-bg-blue: rgba(30, 58, 138, 1);
+  --theme-text-editor-palette-bg-purple: rgba(49, 46, 129, 1);
+  --theme-text-editor-palette-bg-pink: rgba(113, 23, 78, 1);
+  --theme-text-editor-palette-bg-red: rgba(107, 11, 11, 1);
+
+  --accent-bg-color: #1F2937;
+  --accent-shadow: rgb(0 0 0 / 15%) 0px 4px 12px;
+
+  --highlight-hover: #2D3748;
+  --highlight-select: #374151;
+  --highlight-select-border: #4B5563;
+  --highlight-select-hover: #4B5563;
+
+  --scrollbar-bar-color: #4B5563;
+  --scrollbar-bar-hover: #9CA3AF;
+  --scrollbar-track-color: #1F2937;
+
+  --dark-color: #6B7280;
+  --content-color: #D1D5DB;
+  --theme-accent-color: rgba(255, 255, 255, 0.9);
+  --accent-color: #E5E7EB;
+  --caption-color: #F9FAFB;
+  --white-color: #fff;
+
+  --divider-color: #374151;
+  --divider-trans-color: rgba(255, 255, 255, 0.1);
+  --menu-bg-select: #374151;
+  --menu-bg-select-trans: #37415165;
+  --menu-icon-hover: #F3F4F6;
+  --header-bg-color: linear-gradient(0deg, var(--accent-bg-color), #2D3748);
+  --popup-bg-color: linear-gradient(136.61deg, var(--accent-bg-color) 13.72%, #374151 74.3%);
+  --popup-bg-hover: #4B5563;
+  --popup-divider: #374151;
+  --popup-shadow: rgb(0 0 0 / 50%) 0px 8px 32px;
+  --popup-panel-shadow: rgb(0 0 0 / 55%) 0px 12px 40px;
+  --popup-aside-shadow: rgb(0 0 0 / 30%) 0px 8px 24px;
+  --card-shadow: rgb(0 0 0 / 60%) 0px 20px 80px;
+  --card-overlay-color: rgba(17, 24, 39, 0.8);
+  --avatar-bg-color: #4B5563;
+  --avatar-border-color: rgba(255, 255, 255, 0.1);
+  --tooltip-bg-color: #1F2937f0;
+
+  --button-bg-color: #374151;
+  --button-bg-hover: #4B5563;
+  --button-border-color: #4B5563;
+  --button-border-hover: #6B7280;
+  --button-shadow: rgb(0 0 0 / 20%) 0px 2px 4px;
+  --button-disabled-color: #374151;
+  --noborder-bg-color: #374151;
+  --noborder-bg-hover: #4B5563;
+  --primary-bg-color: #3B82F6;
+  --primary-bg-hover: #60A5FA;
+  --primary-edit-border-color: #60A5FA;
+  --primary-shadow: rgb(0 0 0 / 30%) 0px 2px 4px;
+  --dangerous-bg-color: #EF4444;
+  --dangerous-bg-hover: #F87171;
+  --dangerous-shadow: var(--dangerous-bg-color) 0px 0px 16px -2px;
+
+  --incoming-msg: rgba(107, 114, 128, 0.3);
+  --outcoming-msg: rgba(107, 114, 128, 0.5);
+
+  --trans-content-05: rgba(156, 163, 175, 0.05);
+  --trans-content-10: rgba(156, 163, 175, 0.1);
+  --trans-content-20: rgba(156, 163, 175, 0.2);
+
+  --text-editor-toc-default-color: rgba(255, 255, 255, 0.08);
+  --text-editor-toc-hovered-color: rgba(255, 255, 255, 0.4);
+  --text-editor-table-header-color: rgba(255, 255, 255, 0.06);
+
+  --theme-clockface-back: radial-gradient(farthest-corner at 50% 0%, #4B5563, #1F2937 100%);
+  --theme-clockface-shadow: inset 0 -3px 10px #1F2937;
+  --theme-clockface-hours: #9CA3AF;
+  --theme-clockface-quarter: #D1D5DB;
+  --theme-clockface-min-arrow: conic-gradient(at 50% -10px, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0) 49%, #D1D5DB 50%, rgba(0, 0, 0, 0) 51%, rgba(0, 0, 0, 0) 100%);
+  --theme-clockface-arrows-holder: radial-gradient(at top center, #D1D5DB, #9CA3AF);
+  --theme-clockface-arrows-shadow: 0 0 2px rgba(255, 255, 255, 0.5);
+
+  --theme-link-preview-bg-color: #1F2937;
+  --theme-link-preview-description-color: #9CA3AF;
+  --theme-link-preview-text-color: #FFFFFF;
+
+  --theme-dialog-border-color: rgba(255, 255, 255, 0.1);
+  --theme-dialog-background-color: #1F2937;
+  --theme-dialog-back-color: #6B7280;
+  --theme-icon-stroke: #E5E7EB;
+  --theme-state-ghost-color: rgba(156, 163, 175, 0.6);
+  --theme-state-ghost-background-color: rgba(156, 163, 175, 0.1);
+  --theme-state-ghost-border-color: transparent;
+  --theme-state-primary-color: #60A5FA;
+  --theme-state-primary-background-color: rgba(96, 165, 250, 0.15);
+  --theme-state-primary-border-color: rgba(96, 165, 250, 0.25);
+  --theme-state-regular-color: #9CA3AF;
+  --theme-state-regular-background-color: rgba(156, 163, 175, 0.1);
+  --theme-state-regular-border-color: rgba(156, 163, 175, 0.15);
+  --theme-wizard-not-visited-color: #374151;
+
+  --calendar-event-back-color: #1F2937;
+  --calendar-event-border-color: rgba(96, 165, 250, 0.3);
+  --calendar-event-handle-color: #3B82F6;
+
+  --theme-label-green-color: rgba(34, 197, 94, 0.9);
+  --theme-label-green-bg-color: rgba(34, 197, 94, 0.1);
+  --theme-label-green-border-color: rgba(34, 197, 94, 0.2);
+
+  --theme-label-blue-color: rgba(59, 130, 246, 0.9);
+  --theme-label-blue-bg-color: rgba(59, 130, 246, 0.1);
+  --theme-label-blue-border-color: rgba(59, 130, 246, 0.2);
+
+  --theme-label-orange-color: rgba(249, 115, 22, 0.9);
+  --theme-label-orange-bg-color: rgba(249, 115, 22, 0.1);
+  --theme-label-orange-border-color: rgba(249, 115, 22, 0.2);
+
+  --theme-label-gray-color: rgba(255, 255, 255, 0.7);
+  --theme-label-gray-bg-color: rgba(255, 255, 255, 0.03);
+  --theme-label-gray-border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Light Theme */
+.theme-light {
+  --theme-drawing-bg-color: #F3F4F6;
+  
+  --theme-text-primary-color: rgba(0, 0, 0, 0.9);
+  --theme-text-placeholder-color: rgba(0, 0, 0, 0.4);
+
+  --primary-button-disabled: rgba(0, 0, 0, 0.12);
+  --primary-button-disabled-color: rgba(0, 0, 0, 0.4);
+  --secondary-button-disabled: rgba(0, 0, 0, 0.12);
+  --secondary-button-disabled-color: rgba(0, 0, 0, 0.4);
+
+  --theme-button-default: rgba(0, 0, 0, 0.02);
+  --theme-button-hovered: rgba(0, 0, 0, 0.05);
+  --theme-button-pressed: rgba(0, 0, 0, 0.08);
+  --theme-button-focused: rgba(0, 0, 0, 0.08);
+  --theme-button-focused-border: #fff;
+  --theme-button-disabled: rgba(0, 0, 0, 0.08);
+  --theme-button-border: rgba(0, 0, 0, 0.1);
+
+  --theme-breadcrumb-default: rgba(0, 0, 0, 0);
+  --theme-breadcrumb-hovered: rgba(0, 0, 0, 0.08);
+  --theme-breadcrumb-pressed: rgba(0, 0, 0, 0.1);
+  --theme-button-icon-default: rgba(0, 0, 0, 0);
+  --theme-button-icon-hovered: rgba(0, 0, 0, 0.06);
+  --theme-button-icon-pressed: rgba(0, 0, 0, 0.1);
+
+  --theme-button-contrast-color: #fff;
+  --theme-button-contrast-enabled: rgba(0, 0, 0, 0.9);
+  --theme-button-contrast-hovered: #000;
+  --theme-button-contrast-pressed: rgba(0, 0, 0, 0.7);
+  --theme-button-contrast-disabled: rgba(0, 0, 0, 0.6);
+  --theme-button-contrast-disabled-color: rgba(255, 255, 255, 0.5);
+  --theme-button-contrast-border: rgba(0, 0, 0, 0.2);
+
+  --theme-button-container-color: #F9FAFB;
+
+  --theme-button-attention-gradient: linear-gradient(135deg, #EC4899, #F97316);
+  --theme-button-attention-border: #F97316;
+  --theme-button-attention-hover-gradient: linear-gradient(135deg, #F97316, #EC4899);
+  --theme-button-attention-hover-border: #EC4899;
+  --theme-button-attention-active-gradient: linear-gradient(135deg, #DC2626, #F97316);
+  --theme-button-attention-hover-shadow: 0 8px 24px rgba(236, 72, 153, 0.3);
+  --theme-button-attention-active-shadow: 0 4px 12px rgba(236, 72, 153, 0.5);
+  --theme-button-attention-focus-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+
+  --theme-refinput-divider: rgba(0, 0, 0, 0.08);
+  --theme-refinput-border: rgba(0, 0, 0, 0.1);
+
+  --theme-bg-color: #F9FAFB;
+  --theme-bg-accent-color: rgba(255, 255, 255, 0.1);
+  --theme-bg-dark-color: rgba(255, 255, 255, 0.9);
+  --theme-back-color: #E5E7EB;
+  --theme-overlay-color: rgba(0, 0, 0, 0.25);
+  --theme-statusbar-color: #FFFFFF;
+  --theme-navpanel-color: #FFFFFF;
+  --theme-navpanel-hovered: rgba(0, 0, 0, 0.04);
+  --theme-navpanel-selected: rgba(0, 0, 0, 0.08);
+  --theme-navpanel-divider: rgba(0, 0, 0, 0.08);
+  --theme-navpanel-border: rgba(0, 0, 0, 0.06);
+  --theme-navpanel-icons-color: #6B7280;
+  --theme-navpanel-icons-divider: rgba(0, 0, 0, 0.08);
+  --theme-navpanel-shadow-mobile: drop-shadow(0 0 4px rgba(0, 0, 0, 0.15));
+  --theme-comp-header-color: #FFFFFF;
+  --theme-divider-color: rgba(0, 0, 0, 0.06);
+  --theme-bg-divider-color: #E5E7EB;
+  --theme-mention-bg-color: rgba(96, 165, 250, 0.12);
+  --theme-mention-focused-bg-color: rgba(96, 165, 250, 0.2);
+  --theme-broken-mention-bg-color: rgba(0, 0, 0, 0.1);
+  --theme-broken-mention-color: rgba(0, 0, 0, 0.4);
+  --theme-broken-mention-focused-bg-color: rgba(0, 0, 0, 0.15);
+
+  --theme-link-preview-bg-color: #FFFFFF;
+  --theme-link-preview-description-color: #6B7280;
+  --theme-link-preview-text-color: #111827;
+
+  --theme-trans-color: rgba(0, 0, 0, 0.3);
+  --theme-darker-color: rgba(0, 0, 0, 0.4);
+  --theme-halfcontent-color: rgba(0, 0, 0, 0.5);
+  --theme-dark-color: rgba(0, 0, 0, 0.6);
+  --theme-content-color: rgba(0, 0, 0, 0.9);
+  --theme-caption-color: #000;
+  --theme-link-color: #3B82F6;
+
+  --theme-list-border-color: rgba(0, 0, 0, 0.06);
+  --theme-list-header-color: #F97316;
+  --theme-list-subheader-color: #F3F4F6;
+  --theme-list-row-color: #FFFFFF;
+  --theme-list-divider-color: rgba(0, 0, 0, 0.06);
+  --theme-list-subheader-divider: rgba(0, 0, 0, 0.06);
+
+  --theme-list-button-color: #F3F4F6;
+  --theme-list-button-hover: #E5E7EB;
+  --theme-link-button-color: #E5E7EB;
+  --theme-link-button-hover: #D1D5DB;
+
+  --theme-table-border-color: rgba(0, 0, 0, 0.08);
+  --theme-table-header-color: #F3F4F6;
+  --theme-table-row-color: #FFFFFF;
+
+  --theme-kanban-card-bg-color: rgba(0, 0, 0, 0.02);
+  --theme-kanban-card-border: rgba(0, 0, 0, 0.04);
+  --theme-kanban-card-footer: rgba(0, 0, 0, 0.04);
+
+  --theme-editbox-focus-color: rgba(0, 0, 0, 0.06);
+  --theme-editbox-focus-border: #60A5FA;
+  --theme-tablist-color: rgba(0, 0, 0, 0.02);
+  --theme-tablist-plain-color: #3B82F6;
+  --theme-tablist-plain-divider: rgba(0, 0, 0, 0.06);
+  --theme-checkbox-color: #000;
+  --theme-checkbox-bg-color: #FFFFFF;
+  --theme-checkbox-border: rgba(0, 0, 0, 0.15);
+  --theme-checkbox-disabled: #9CA3AF;
+  --theme-progress-color: rgba(0, 0, 0, 0.6);
+  --theme-popup-color: #FFFFFF;
+  --theme-popup-trans-color: #FFFFFFee;
+  --theme-popup-trans-gradient: linear-gradient(to bottom, #FFFFFFff, #FFFFFF00);
+  --theme-popup-hover: #F3F4F6;
+  --theme-popup-divider: rgba(0, 0, 0, 0.06);
+  --theme-popup-header: #F3F4F6;
+  --theme-popup-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+  --theme-popup-checkicon: #3B82F6;
+  --theme-popup-deactivated: #D1D5DB;
+  --theme-panel-color: #FFFFFF;
+  --theme-calendar-today-color: #000;
+  --theme-calendar-holiday-color: #EF4444;
+  --theme-calendar-weekend-color: #FB923C;
+  --theme-calendar-today-bgcolor: rgba(59, 130, 246, 0.15);
+  --theme-calendar-holiday-bgcolor: rgba(239, 68, 68, 0.1);
+  --theme-calendar-weekend-bgcolor: rgba(251, 146, 60, 0.1);
+  --theme-calendar-weekend-stroke-color: #E5E7EB;
+  --theme-calendar-event-caption-color: rgba(0, 0, 0, 0.9);
+  --theme-calendar-event-available-color: rgba(96, 165, 250, 0.2);
+  --theme-calendar-event-available-bgcolor: rgba(59, 130, 246, 0.05);
+  --theme-calendar-event-unavailable-color: rgba(248, 113, 113, 0.2);
+  --theme-calendar-event-unavailable-bgcolor: rgba(239, 68, 68, 0.05);
+  --theme-calendar-zone: rgba(96, 165, 250, 0.1);
+
+  --theme-diffview-block-header-color: rgba(96, 165, 250, 0.15);
+  --theme-diffview-line-color: var(--theme-content-color);
+  --theme-diffview-insert-line-color: rgba(16, 185, 129, 0.15);
+  --theme-diffview-delete-line-color: rgba(239, 68, 68, 0.1);
+  --theme-diffview-empty-line-color: rgba(229, 231, 235, 0.5);
+  --theme-diffview-insert-color: #10B981;
+  --theme-diffview-delete-color: #EF4444;
+
+  --theme-tooltip-color: #FFFFFF;
+  --theme-tooltip-bg: #374151;
+  --theme-tooltip-key-bg: rgba(255, 255, 255, 0.1);
+
+  --theme-inbox-notify: #FB923C;
+  --theme-inbox-people-notify: #3B82F6;
+  --theme-inbox-activity-bgcolor: #FFFFFF;
+  --theme-inbox-activitymsg-bgcolor: #F3F4F6;
+  --theme-inbox-activitymsg-divider: rgba(0, 0, 0, 0.08);
+  --theme-inbox-activitymsg-border: rgba(0, 0, 0, 0.03);
+  --theme-inbox-counter-bgcolor: rgba(0, 0, 0, 0.06);
+  --theme-inbox-people-counter-bgcolor: rgba(59, 130, 246, 0.15);
+
+  --theme-toggle-sw-color: #fff;
+  --theme-toggle-on-sw-color: #fff;
+  --theme-toggle-bg-color: rgba(107, 114, 128, 0.4);
+  --theme-toggle-bg-hover: rgba(107, 114, 128, 0.6);
+  --theme-toggle-on-bg-color: #3B82F6;
+  --theme-toggle-on-bg-hover: #2563EB;
+  --theme-radio-bg-color: #E5E7EB;
+
+  --theme-error-color: #EF4444;
+  --theme-urgent-color: #F97316;
+  --theme-warning-color: #F59E0B;
+  --theme-lost-color: #EF4444;
+  --theme-won-color: #10B981;
+  --theme-caret-color: #3B82F6;
+  --theme-code-color: #F59E0B;
+  --theme-code-bg-color: rgba(0, 0, 0, 0.04);
+
+  --theme-text-editor-note-anchor-bg-neutral: #F3F4F6;
+  --theme-text-editor-note-anchor-bg-dangerous: #FEE2E2;
+  --theme-text-editor-note-anchor-bg-dangerous-light: #FECACA;
+  --theme-text-editor-note-anchor-bg-warning: #FEF3C7;
+  --theme-text-editor-note-anchor-bg-warning-light: #FDE68A;
+  --theme-text-editor-note-anchor-bg-positive: #D1FAE5;
+  --theme-text-editor-note-anchor-bg-positive-light: #A7F3D0;
+  --theme-text-editor-note-anchor-bg-primary: #DBEAFE;
+  --theme-text-editor-note-anchor-bg-primary-light: #93C5FD;
+
+  --text-editor-block-quote-color: #F97316;
+  --text-edtior-hr-border-color: rgba(0, 0, 0, 0.1);
+  --text-editor-table-border-color: #E5E7EB;
+  --text-editor-color-picker-outline: rgba(251, 146, 60, 0.3);
+
+  --theme-text-editor-palette-text-gray: rgba(75, 85, 99, 1);
+  --theme-text-editor-palette-text-brown: rgba(180, 83, 9, 1);
+  --theme-text-editor-palette-text-orange: rgba(234, 88, 12, 1);
+  --theme-text-editor-palette-text-yellow: rgba(202, 138, 4, 1);
+  --theme-text-editor-palette-text-green: rgba(16, 185, 129, 1);
+  --theme-text-editor-palette-text-blue: rgba(59, 130, 246, 1);
+  --theme-text-editor-palette-text-purple: rgba(139, 92, 246, 1);
+  --theme-text-editor-palette-text-pink: rgba(236, 72, 153, 1);
+  --theme-text-editor-palette-text-red: rgba(239, 68, 68, 1);
+  
+  --theme-text-editor-palette-bg-gray: rgba(243, 244, 246, 1);
+  --theme-text-editor-palette-bg-brown: rgba(254, 232, 232, 1);
+  --theme-text-editor-palette-bg-orange: rgba(254, 215, 178, 1);
+  --theme-text-editor-palette-bg-yellow: rgba(253, 230, 159, 1);
+  --theme-text-editor-palette-bg-green: rgba(209, 250, 229, 1);
+  --theme-text-editor-palette-bg-blue: rgba(219, 234, 254, 1);
+  --theme-text-editor-palette-bg-purple: rgba(232, 226, 255, 1);
+  --theme-text-editor-palette-bg-pink: rgba(251, 228, 241, 1);
+  --theme-text-editor-palette-bg-red: rgba(254, 226, 226, 1);
+
+  --accent-bg-color: #F3F4F6;
+  --accent-shadow: rgb(0 0 0 / 10%) 0px 4px 12px;
+
+  --highlight-hover: #E5E7EB;
+  --highlight-select: #EFF6FF;
+  --highlight-select-border: #DBEAFE;
+  --highlight-select-hover: #DBEAFE;
+
+  --scrollbar-bar-color: #D1D5DB;
+  --scrollbar-bar-hover: #9CA3AF;
+  --scrollbar-track-color: #F3F4F6;
+
+  --dark-color: #6B7280;
+  --content-color: #374151;
+  --accent-color: #1F2937;
+  --theme-accent-color: rgba(0, 0, 0, 0.9);
+  --caption-color: #111827;
+  --white-color: #fff;
+
+  --divider-color: #E5E7EB;
+  --divider-trans-color: rgba(0, 0, 0, 0.1);
+  --menu-bg-select: #EFF6FF;
+  --menu-bg-select-trans: #EFF6FF65;
+  --menu-icon-hover: #1F2937;
+  --header-bg-color: linear-gradient(0deg, #F3F4F6, #FFFFFF);
+  --popup-bg-color: linear-gradient(136.61deg, #FFFFFF 13.72%, #F9FAFB 74.3%);
+  --popup-bg-hover: #F3F4F6;
+  --popup-divider: #E5E7EB;
+  --popup-shadow: rgb(0 0 0 / 15%) 0px 8px 32px;
+  --popup-panel-shadow: rgb(0 0 0 / 10%) 0px 8px 24px;
+  --popup-aside-shadow: rgb(0 0 0 / 20%) 0px 8px 24px;
+  --card-shadow: rgb(0 0 0 / 30%) 0px 20px 60px;
+  --card-overlay-color: rgba(156, 163, 175, 0.4);
+  --avatar-bg-color: #D1D5DB;
+  --avatar-border-color: transparent;
+  --tooltip-bg-color: #374151f0;
+
+  --button-bg-color: #fff;
+  --button-bg-hover: #F3F4F6;
+  --button-border-color: #D1D5DB;
+  --button-border-hover: #9CA3AF;
+  --button-shadow: rgb(0 0 0 / 15%) 0px 2px 4px;
+  --button-disabled-color: #E5E7EB;
+  --noborder-bg-color: #F3F4F6;
+  --noborder-bg-hover: #E5E7EB;
+  --primary-bg-color: #3B82F6;
+  --primary-bg-hover: #60A5FA;
+  --primary-edit-border-color: #3B82F6;
+  --primary-shadow: rgb(0 0 0 / 20%) 0px 2px 4px;
+  --dangerous-bg-color: #EF4444;
+  --dangerous-bg-hover: #F87171;
+  --dangerous-shadow: var(--dangerous-bg-color) 0px 0px 16px -2px;
+
+  --incoming-msg: rgba(107, 114, 128, 0.1);
+  --outcoming-msg: rgba(107, 114, 128, 0.2);
+
+  --trans-content-05: rgba(75, 85, 99, 0.05);
+  --trans-content-10: rgba(75, 85, 99, 0.1);
+  --trans-content-20: rgba(75, 85, 99, 0.2);
+
+  --text-editor-toc-default-color: rgba(0, 0, 0, 0.08);
+  --text-editor-toc-hovered-color: rgba(0, 0, 0, 0.4);
+  --text-editor-table-header-color: rgba(0, 0, 0, 0.06);
+
+  --theme-clockface-back: radial-gradient(farthest-corner at 50% 0%, #9CA3AF, #6B7280 100%);
+  --theme-clockface-shadow: inset 0 -3px 10px #6B7280;
+  --theme-clockface-hours: #4B5563;
+  --theme-clockface-quarter: #1F2937;
+  --theme-clockface-min-arrow: conic-gradient(at 50% -10px, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 49%, #1F2937 50%, rgba(255, 255, 255, 0) 51%, rgba(255, 255, 255, 0) 100%);
+  --theme-clockface-arrows-holder: radial-gradient(at top center, #1F2937, #4B5563);
+  --theme-clockface-arrows-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+
+  --theme-icon-stroke: #374151;
+  --theme-dialog-border-color: rgba(0, 0, 0, 0.1);
+  --theme-dialog-background-color: #FFFFFF;
+  --theme-dialog-back-color: #6B7280;
+  --theme-state-ghost-color: rgba(156, 163, 175, 0.6);
+  --theme-state-ghost-background-color: rgba(156, 163, 175, 0.1);
+  --theme-state-ghost-border-color: transparent;
+  --theme-state-primary-color: #60A5FA;
+  --theme-state-primary-background-color: rgba(96, 165, 250, 0.15);
+  --theme-state-primary-border-color: rgba(96, 165, 250, 0.25);
+  --theme-state-regular-color: #9CA3AF;
+  --theme-state-regular-background-color: rgba(156, 163, 175, 0.1);
+  --theme-state-regular-border-color: rgba(156, 163, 175, 0.15);
+  --theme-wizard-not-visited-color: #E5E7EB;
+
+  --calendar-event-back-color: #EFF6FF;
+  --calendar-event-border-color: rgba(96, 165, 250, 0.3);
+  --calendar-event-handle-color: #3B82F6;
+
+  --theme-button-contrast-color: #fff;
+  --theme-button-contrast-enabled: rgba(0, 0, 0, 0.9);
+  --theme-button-contrast-hovered: #000;
+  --theme-button-contrast-pressed: rgba(0, 0, 0, 0.7);
+  --theme-button-contrast-disabled: rgba(0, 0, 0, 0.6);
+  --theme-button-contrast-disabled-color: rgba(255, 255, 255, 0.5);
+  --theme-button-contrast-border: rgba(0, 0, 0, 0.2);
+
+  --theme-label-green-color: rgba(34, 197, 94, 0.9);
+  --theme-label-green-bg-color: rgba(34, 197, 94, 0.08);
+  --theme-label-green-border-color: rgba(34, 197, 94, 0.15);
+
+  --theme-label-blue-color: rgba(59, 130, 246, 0.9);
+  --theme-label-blue-bg-color: rgba(59, 130, 246, 0.08);
+  --theme-label-blue-border-color: rgba(59, 130, 246, 0.15);
+
+  --theme-label-orange-color: rgba(249, 115, 22, 0.9);
+  --theme-label-orange-bg-color: rgba(249, 115, 22, 0.08);
+  --theme-label-orange-border-color: rgba(249, 115, 22, 0.15);
+
+  --theme-label-gray-color: rgba(0, 0, 0, 0.7);
+  --theme-label-gray-bg-color: rgba(0, 0, 0, 0.02);
+  --theme-label-gray-border-color: rgba(0, 0, 0, 0.08);
+}
